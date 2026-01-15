@@ -1,0 +1,414 @@
+@import "tailwindcss";
+
+/* ===== CSS Variables for Theming ===== */
+:root {
+  /* Primary Colors */
+  --color-primary: #4F46E5;
+  --color-primary-hover: #4338CA;
+  --color-primary-light: #EEF2FF;
+  
+  /* Background Colors */
+  --color-background: #FFFFFF;
+  --color-background-secondary: #F0F0FA;
+  --color-background-tertiary: #E8E8F4;
+  
+  /* Text Colors */
+  --color-text-primary: #1F2937;
+  --color-text-secondary: #6B7280;
+  --color-text-muted: #9CA3AF;
+  
+  /* Border Colors */
+  --color-border: #E5E7EB;
+  --color-border-focus: #4F46E5;
+  
+  /* Status Colors */
+  --color-success: #10B981;
+  --color-error: #EF4444;
+  --color-warning: #F59E0B;
+  
+  /* Illustration Colors */
+  --color-illustration-primary: #4F46E5;
+  --color-illustration-secondary: #A5B4FC;
+  --color-illustration-accent: #FCA5A5;
+  --color-illustration-skin: #FBBF93;
+  --color-illustration-hair: #3B82F6;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+  
+  /* Border Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+  
+  /* Font Family */
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+}
+
+/* ===== Dark Theme ===== */
+.dark {
+  /* Primary Colors */
+  --color-primary: #818CF8;
+  --color-primary-hover: #A5B4FC;
+  --color-primary-light: #1E1B4B;
+  
+  /* Background Colors */
+  --color-background: #0F0D1A;
+  --color-background-secondary: #1A1625;
+  --color-background-tertiary: #252136;
+  
+  /* Text Colors */
+  --color-text-primary: #F9FAFB;
+  --color-text-secondary: #D1D5DB;
+  --color-text-muted: #9CA3AF;
+  
+  /* Border Colors */
+  --color-border: #374151;
+  --color-border-focus: #818CF8;
+  
+  /* Illustration Colors */
+  --color-illustration-primary: #818CF8;
+  --color-illustration-secondary: #6366F1;
+}
+
+/* ===== Base Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Typography ===== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+/* ===== Page Container ===== */
+.page-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-background);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Responsive Layout ===== */
+.responsive-layout {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Mobile view - default visible on small screens */
+.mobile-view {
+  display: block;
+  min-height: 100vh;
+}
+
+/* Desktop sidebar - hidden on mobile */
+.desktop-sidebar {
+  display: none;
+}
+
+/* Phone mockup - hidden on mobile */
+.phone-mockup-container {
+  display: none;
+}
+
+/* Desktop styles - screens >= 1024px */
+@media (min-width: 1024px) {
+  .responsive-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--color-background) 0%, var(--color-background-secondary) 100%);
+  }
+
+  .mobile-view {
+    display: none;
+  }
+
+  .desktop-sidebar {
+    display: flex;
+    flex-direction: column;
+    padding: 3rem 4rem;
+    background: var(--color-background);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sidebar-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+  }
+
+  .sidebar-decoration {
+    position: absolute;
+    bottom: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary-light) 0%, transparent 70%);
+    opacity: 0.5;
+  }
+
+  .phone-mockup-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(
+      135deg,
+      var(--color-background-secondary) 0%,
+      var(--color-background-tertiary) 50%,
+      var(--color-background-secondary) 100%
+    );
+    position: relative;
+  }
+
+  .phone-mockup-container::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--color-primary) 0%, transparent 70%);
+    opacity: 0.1;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  .phone-mockup {
+    position: relative;
+    z-index: 10;
+  }
+
+  .phone-frame-wrapper {
+    width: 375px;
+    min-height: 750px;
+    background: var(--color-background);
+    border-radius: 50px;
+    padding: 12px;
+    box-shadow: 
+      0 50px 100px -20px rgba(0, 0, 0, 0.25),
+      0 30px 60px -30px rgba(0, 0, 0, 0.3),
+      inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dark .phone-frame-wrapper {
+    box-shadow: 
+      0 50px 100px -20px rgba(0, 0, 0, 0.5),
+      0 30px 60px -30px rgba(0, 0, 0, 0.6),
+      inset 0 0 0 2px rgba(255, 255, 255, 0.05);
+  }
+
+  .phone-notch {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 35px;
+    background: #000;
+    border-radius: 20px;
+    z-index: 20;
+  }
+
+  .phone-screen {
+    width: 100%;
+    min-height: 726px;
+    background: var(--color-background);
+    border-radius: 40px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .phone-screen .page-container {
+    min-height: 726px;
+    max-width: 100%;
+  }
+
+  .phone-home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    background: var(--color-text-primary);
+    border-radius: 3px;
+    opacity: 0.2;
+  }
+}
+
+/* Large desktop screens >= 1440px */
+@media (min-width: 1440px) {
+  .desktop-sidebar {
+    padding: 4rem 6rem;
+  }
+
+  .sidebar-content {
+    max-width: 540px;
+  }
+
+  .phone-frame-wrapper {
+    width: 390px;
+    min-height: 780px;
+  }
+
+  .phone-screen {
+    min-height: 756px;
+  }
+
+  .phone-screen .page-container {
+    min-height: 756px;
+  }
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-normal) ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp var(--transition-slow) ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight var(--transition-slow) ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft var(--transition-slow) ease-out forwards;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-bounce {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Staggered animation delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
