@@ -1,5 +1,3 @@
-import { cn } from "@/lib/utils";
-
 interface SignupHeroProps {
   className?: string;
 }
@@ -12,6 +10,7 @@ export function SignupHero({ className }: SignupHeroProps) {
       viewBox="0 0 287 260"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      className={className}
     >
       <g clip-path="url(#clip0_11_18305)">
         <path

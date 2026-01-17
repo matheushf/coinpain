@@ -98,4 +98,4 @@ const Text = forwardRef<HTMLElement, TextProps>(
 
 Text.displayName = 'Text'
 
-export { Text, textVariants }
+export { Text }
