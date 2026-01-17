@@ -79,7 +79,7 @@ export function SignUpPage() {
           </div>
 
           {/* Buttons */}
-          <div className="space-y-4 animate-fade-in-up delay-200 gap-4 flex flex-col m-2">
+          <div className="animate-fade-in-up delay-200 gap-4 flex flex-col m-2">
             <Button
               fullWidth
               size="lg"

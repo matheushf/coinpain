@@ -51,8 +51,8 @@
   --radius-full: 9999px;
   
   /* Font Family */
-  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Poppins', system-ui, -apple-system, sans-serif;
 }
 
 /* ===== Dark Theme ===== */
