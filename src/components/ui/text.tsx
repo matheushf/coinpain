@@ -7,14 +7,10 @@ const textVariants = cva('transition-colors duration-200', {
     variant: {
       title: [
         'font-serif font-bold leading-tight',
-        // base (< 375px)
-        'text-xl',
-        // xs (375px - small mobile like iPhone SE)
-        'xs:text-2xl',
-        // sm (640px - normal mobile devices)
-        'sm:text-[26px]',
-        // lg (1024px - tablets or beyond)
-        'lg:text-[28px]',
+        // base (< 375px small mobile like iPhone SE)
+        'text-[34px]',
+        // xs (375px - normal mobile)
+        'xs:text-[36px]',
       ],
       subtitle: [
         'font-serif font-semibold leading-snug',

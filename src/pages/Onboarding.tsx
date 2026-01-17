@@ -1,11 +1,11 @@
 import { useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import { motion, AnimatePresence } from "motion/react";
 import { Button, Stepper, Text } from "@/components/ui";
 import {
   HandshakeShield,
   HandshakeClipboard,
 } from "@/components/illustrations";
-import { cn } from "@/lib/utils";
 
 interface OnboardingStep {
   id: number;
@@ -33,48 +33,48 @@ const onboardingSteps: OnboardingStep[] = [
 
 export function OnboardingPage() {
   const [currentStep, setCurrentStep] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [slideDirection, setSlideDirection] = useState<"left" | "right">(
-    "right"
-  );
+  const [slideDirection, setSlideDirection] = useState<1 | -1>(1);
   const navigate = useNavigate();
 
   const currentStepData = onboardingSteps[currentStep];
   const isLastStep = currentStep === onboardingSteps.length - 1;
 
   const handleNext = useCallback(() => {
-    if (isAnimating) return;
-
     if (isLastStep) {
       navigate("/signup");
       return;
     }
 
-    setIsAnimating(true);
-    setSlideDirection("right");
-
-    setTimeout(() => {
-      setCurrentStep((prev) => prev + 1);
-      setIsAnimating(false);
-    }, 300);
-  }, [isLastStep, isAnimating, navigate]);
+    setSlideDirection(1);
+    setCurrentStep((prev) => prev + 1);
+  }, [isLastStep, navigate]);
 
   const handleStepClick = useCallback(
     (step: number) => {
-      if (isAnimating || step === currentStep) return;
+      if (step === currentStep) return;
 
-      setIsAnimating(true);
-      setSlideDirection(step > currentStep ? "right" : "left");
-
-      setTimeout(() => {
-        setCurrentStep(step);
-        setIsAnimating(false);
-      }, 300);
+      setSlideDirection(step > currentStep ? 1 : -1);
+      setCurrentStep(step);
     },
-    [currentStep, isAnimating]
+    [currentStep]
   );
 
   const Illustration = currentStepData.illustration;
+
+  const slideVariants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? 30 : -30,
+      opacity: 0,
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+    },
+    exit: (direction: number) => ({
+      x: direction > 0 ? -30 : 30,
+      opacity: 0,
+    }),
+  };
 
   return (
     <div className="flex flex-col flex-1">
@@ -84,41 +84,48 @@ export function OnboardingPage() {
         <div />
 
         {/* Icon - Middle */}
-        <div
-          className={cn(
-            "w-full max-w-[160px] xs:max-w-[200px] sm:max-w-[260px] lg:max-w-[320px] transition-all duration-300 flex items-center justify-center",
-            isAnimating &&
-              slideDirection === "right" &&
-              "opacity-0 translate-x-8",
-            isAnimating &&
-              slideDirection === "left" &&
-              "opacity-0 -translate-x-8",
-            !isAnimating && "opacity-100 translate-x-0"
-          )}
-        >
-          <Illustration className="w-full h-auto" />
+        <div className="max-w-[180px] xs:max-w-[270px] sm:max-w-[320px] lg:max-w-[360px] flex items-center justify-center">
+          <AnimatePresence mode="wait" custom={slideDirection}>
+            <motion.div
+              key={currentStep}
+              custom={slideDirection}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.3, ease: "easeOut" }}
+            >
+              <Illustration className="w-full" />
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         {/* Bottom Section */}
         <div className="flex flex-col items-center gap-2 xs:gap-3 sm:gap-4 w-full">
           {/* Dots + Title */}
-          <div className="flex flex-col items-center gap-2 xs:gap-3 sm:gap-4">
+          <div className="flex flex-col items-center gap-5 xs:gap-3 sm:gap-4">
             <Stepper
               totalSteps={onboardingSteps.length}
               currentStep={currentStep}
               onStepClick={handleStepClick}
             />
-            <Text
-              variant="title"
-              align="center"
-              className={cn(
-                "transition-all duration-300 px-2",
-                isAnimating && "opacity-0",
-                !isAnimating && "opacity-100"
-              )}
-            >
-              {currentStepData.title}
-            </Text>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentStep}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+              >
+                <Text
+                  variant="title"
+                  align="center"
+                  className="px-2"
+                >
+                  {currentStepData.title}
+                </Text>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
 

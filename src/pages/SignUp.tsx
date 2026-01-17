@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft } from "lucide-react";
+import { motion } from "motion/react";
 import { Button, ProgressBar, TextLink, LoadingScreen, Text } from "@/components/ui";
 import { SignupHero } from "@/components/illustrations";
 
@@ -50,16 +51,25 @@ export function SignUpPage() {
 
       <div className="flex flex-col items-center justify-between flex-1">
         {/* Hero Section with lavender background */}
-        <div className="flex items-center justify-center py-2 px-3 xs:py-3 xs:px-4 sm:py-4 sm:px-6 flex-1 max-w-[250px] max-h-[250px] xs:max-w-full xs:max-h-full">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="flex items-center justify-center flex-1 max-w-[220px] max-h-[250px] xs:max-w-full xs:max-h-full"
+        >
           <SignupHero className="w-full h-auto" />
-        </div>
+        </motion.div>
 
         {/* Content Section */}
         <div className="flex-1 flex flex-col px-4 pt-3 pb-4 xs:px-6 xs:pt-4 xs:pb-6 sm:px-8 sm:pt-6 sm:pb-10 bg-(--color-background) justify-around">
 
           <div className="flex flex-col gap-2">
             {/* Title */}
-            <div className="animate-fade-in-up">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1, ease: "easeOut" }}
+            >
               <Text
                 variant="title"
                 align="center"
@@ -79,10 +89,15 @@ export function SignUpPage() {
                 Coinpay is a powerful tool that allows you to easily send,
                 receive, and track all your transactions.
               </Text>
-            </div>
+            </motion.div>
 
             {/* Buttons */}
-            <div className="animate-fade-in-up delay-200 gap-3 xs:gap-3 sm:gap-4 flex flex-col m-1 xs:m-2">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1, ease: "easeOut", delay: 0.1 }}
+              className="gap-3 xs:gap-3 sm:gap-4 flex flex-col m-1 xs:m-2"
+            >
               <Button
                 fullWidth
                 size="lg"
@@ -101,11 +116,15 @@ export function SignUpPage() {
               >
                 Log in
               </Button>
-            </div>
+            </motion.div>
           </div>
 
           {/* Legal Text */}
-          <div className="animate-fade-in delay-300">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
+          >
             <Text
               variant="legal"
               color="muted"
@@ -122,7 +141,7 @@ export function SignUpPage() {
                 Privacy Policy
               </TextLink>
             </Text>
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>

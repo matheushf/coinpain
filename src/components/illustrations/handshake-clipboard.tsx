@@ -12,6 +12,7 @@ export function HandshakeClipboard({ className }: HandshakeClipboardProps) {
       viewBox="0 0 236 260"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      className={className}
     >
       <g clip-path="url(#clip0_11_18198)">
         <path
