@@ -40,9 +40,9 @@ const textVariants = cva('transition-colors duration-200', {
       ],
     },
     color: {
-      primary: 'text-[var(--color-text-primary)]',
-      secondary: 'text-[var(--color-text-secondary)]',
-      muted: 'text-[var(--color-text-muted)]',
+      primary: 'text-foreground',
+      secondary: 'text-muted-foreground',
+      muted: 'text-muted-foreground opacity-70',
       inherit: 'text-inherit',
     },
     align: {

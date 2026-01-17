@@ -15,8 +15,8 @@ const TextLink = forwardRef<HTMLAnchorElement, TextLinkProps>(
         ref={ref}
         className={cn(
           'font-medium transition-colors duration-200',
-          variant === 'default' && 'text-[var(--color-primary)] hover:text-[var(--color-primary-hover)]',
-          variant === 'muted' && 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]',
+          variant === 'default' && 'text-primary hover:text-primary-hover',
+          variant === 'muted' && 'text-muted-foreground hover:text-foreground',
           underline === 'always' && 'underline underline-offset-4',
           underline === 'hover' && 'hover:underline underline-offset-4',
           underline === 'none' && 'no-underline',

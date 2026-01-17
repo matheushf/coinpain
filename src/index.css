@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-/* ===== Custom Breakpoints ===== */
+/* ===== Custom Breakpoints and Tokens ===== */
 @theme {
   --breakpoint-xs: 376px;
+
+  /* Brand Colors */
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-light: var(--color-primary-light);
+
+  /* Background/Surface Colors */
+  --color-background: var(--color-background);
+  --color-background-secondary: var(--color-background-secondary);
+  --color-background-tertiary: var(--color-background-tertiary);
+
+  /* Foreground/Text Colors */
+  --color-foreground: var(--color-foreground);
+  --color-muted-foreground: var(--color-muted-foreground);
+
+  /* Border Colors */
+  --color-border: var(--color-border);
+  --color-border-focus: var(--color-border-focus);
+
+  /* Status Colors */
+  --color-success: var(--color-success);
+  --color-error: var(--color-error);
+  --color-warning: var(--color-warning);
+
+  /* Illustration Colors */
+  --color-illustration-primary: var(--color-illustration-primary);
+  --color-illustration-secondary: var(--color-illustration-secondary);
+  --color-illustration-accent: var(--color-illustration-accent);
+  --color-illustration-skin: var(--color-illustration-skin);
+  --color-illustration-hair: var(--color-illustration-hair);
+
+  /* Shadows */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  /* Border Radius */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-full: var(--radius-full);
+
+  /* Font Family */
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
 }
 
 /* ===== CSS Variables for Theming ===== */
 :root {
-  /* Primary Colors */
+  /* Brand Colors */
   --color-primary: #4F46E5;
   --color-primary-hover: #4338CA;
   --color-primary-light: #EEF2FF;
   
-  /* Background Colors */
+  /* Background/Surface Colors */
   --color-background: #FFFFFF;
   --color-background-secondary: #F0F0FA;
   --color-background-tertiary: #E8E8F4;
   
-  /* Text Colors */
-  --color-text-primary: #1F2937;
-  --color-text-secondary: #6B7280;
-  --color-text-muted: #9CA3AF;
+  /* Foreground/Text Colors */
+  --color-foreground: #1F2937;
+  --color-muted-foreground: #6B7280;
   
   /* Border Colors */
   --color-border: #E5E7EB;
@@ -62,20 +107,19 @@
 
 /* ===== Dark Theme ===== */
 .dark {
-  /* Primary Colors */
+  /* Brand Colors */
   --color-primary: #818CF8;
   --color-primary-hover: #A5B4FC;
   --color-primary-light: #1E1B4B;
   
-  /* Background Colors */
+  /* Background/Surface Colors */
   --color-background: #0F0D1A;
   --color-background-secondary: #1A1625;
   --color-background-tertiary: #252136;
   
-  /* Text Colors */
-  --color-text-primary: #F9FAFB;
-  --color-text-secondary: #D1D5DB;
-  --color-text-muted: #9CA3AF;
+  /* Foreground/Text Colors */
+  --color-foreground: #F9FAFB;
+  --color-muted-foreground: #9CA3AF;
   
   /* Border Colors */
   --color-border: #374151;
@@ -99,7 +143,7 @@ html {
 body {
   font-family: var(--font-sans);
   background-color: var(--color-background);
-  color: var(--color-text-primary);
+  color: var(--color-foreground);
   line-height: 1.5;
   min-height: 100vh;
   transition: background-color var(--transition-normal), color var(--transition-normal);
@@ -116,5 +160,5 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
   font-weight: 600;
   line-height: 1.2;
-  color: var(--color-text-primary);
+  color: var(--color-foreground);
 }

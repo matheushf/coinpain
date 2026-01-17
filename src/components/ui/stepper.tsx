@@ -27,9 +27,9 @@ export function Stepper({
             className={cn(
               'transition-all duration-300 rounded-full h-2',
               isActive
-                ? 'w-2 bg-[var(--color-primary)]'
-                : 'w-8 bg-[var(--color-text-muted)] opacity-40',
-              isPast && 'bg-[var(--color-primary)] opacity-60',
+                ? 'w-2 bg-primary'
+                : 'w-8 bg-muted-foreground opacity-40',
+              isPast && 'bg-primary opacity-60',
               onStepClick && 'cursor-pointer hover:opacity-80',
               !onStepClick && 'cursor-default'
             )}

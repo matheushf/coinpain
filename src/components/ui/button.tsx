@@ -9,13 +9,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-hover)] focus-visible:ring-[var(--color-primary)]',
+          'bg-primary text-white hover:bg-primary-hover focus-visible:ring-primary',
         secondary:
-          'bg-transparent border-2 border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--color-primary-light)] focus-visible:ring-[var(--color-primary)]',
+          'bg-transparent border-2 border-primary text-primary hover:bg-primary-light focus-visible:ring-primary',
         ghost:
-          'bg-transparent text-[var(--color-text-secondary)] hover:bg-[var(--color-background-secondary)] hover:text-[var(--color-text-primary)]',
+          'bg-transparent text-muted-foreground hover:bg-background-secondary hover:text-foreground',
         link:
-          'bg-transparent text-[var(--color-primary)] underline-offset-4 hover:underline p-0 h-auto',
+          'bg-transparent text-primary underline-offset-4 hover:underline p-0 h-auto',
       },
       size: {
         // base (< 375px) -> xs (375px) -> sm (640px) -> lg (1024px)

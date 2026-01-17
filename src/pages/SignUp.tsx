@@ -41,10 +41,10 @@ export function SignUpPage() {
       <div className="px-3 pt-3 xs:px-4 xs:pt-4 sm:px-6 sm:pt-6">
         <button
           onClick={handleBack}
-          className="p-1 xs:p-1.5 sm:p-2 -ml-1 xs:-ml-1.5 sm:-ml-2 rounded-full hover:bg-(--color-background-secondary) transition-colors"
+          className="p-1 xs:p-1.5 sm:p-2 -ml-1 xs:-ml-1.5 sm:-ml-2 rounded-full hover:bg-background-secondary transition-colors"
           aria-label="Go back"
         >
-          <ChevronLeft className="w-4 h-4 xs:w-5 xs:h-5 sm:w-6 sm:h-6 text-(--color-text-primary)" />
+          <ChevronLeft className="w-4 h-4 xs:w-5 xs:h-5 sm:w-6 sm:h-6 text-foreground" />
         </button>
         <ProgressBar progress={33} className="mt-2" />
       </div>
@@ -61,7 +61,7 @@ export function SignUpPage() {
         </motion.div>
 
         {/* Content Section */}
-        <div className="flex-1 flex flex-col px-4 pt-3 pb-4 xs:px-6 xs:pt-4 xs:pb-6 sm:px-8 sm:pt-6 sm:pb-10 bg-(--color-background) justify-around">
+        <div className="flex-1 flex flex-col px-4 pt-3 pb-4 xs:px-6 xs:pt-4 xs:pb-6 sm:px-8 sm:pt-6 sm:pb-10 bg-background justify-around">
 
           <div className="flex flex-col gap-2">
             {/* Title */}

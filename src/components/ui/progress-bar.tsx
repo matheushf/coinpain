@@ -11,9 +11,9 @@ export function ProgressBar({ progress, className, showLabel = false }: Progress
 
   return (
     <div className={cn('w-full', className)}>
-      <div className="h-1 w-full bg-[var(--color-border)] rounded-full overflow-hidden">
+      <div className="h-1 w-full bg-border rounded-full overflow-hidden">
         <div
-          className="h-full bg-[var(--color-primary)] rounded-full transition-all duration-500 ease-out"
+          className="h-full bg-primary rounded-full transition-all duration-500 ease-out"
           style={{ width: `${clampedProgress}%` }}
           role="progressbar"
           aria-valuenow={clampedProgress}
@@ -22,7 +22,7 @@ export function ProgressBar({ progress, className, showLabel = false }: Progress
         />
       </div>
       {showLabel && (
-        <span className="text-xs text-[var(--color-text-muted)] mt-1">
+        <span className="text-xs text-muted-foreground mt-1">
           {clampedProgress}%
         </span>
       )}

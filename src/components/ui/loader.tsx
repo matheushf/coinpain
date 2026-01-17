@@ -18,7 +18,7 @@ export function Loader({ size = 'md', className }: LoaderProps) {
       <motion.svg
         animate={{ rotate: 360 }}
         transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-        className={cn('text-[var(--color-primary)]', sizeClasses[size])}
+        className={cn('text-primary', sizeClasses[size])}
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
         viewBox="0 0 24 24"
@@ -51,7 +51,7 @@ export function Skeleton({ className }: SkeletonProps) {
       animate={{ opacity: [1, 0.5, 1] }}
       transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
       className={cn(
-        'rounded-md bg-[var(--color-background-secondary)]',
+        'rounded-md bg-background-secondary',
         className
       )}
     />
@@ -69,7 +69,7 @@ export function LoadingScreen({ message = 'Loading...' }: LoadingScreenProps) {
       <motion.p
         animate={{ opacity: [1, 0.5, 1] }}
         transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-        className="text-[var(--color-text-secondary)] text-sm"
+        className="text-muted-foreground text-sm"
       >
         {message}
       </motion.p>
