@@ -18,10 +18,11 @@ const buttonVariants = cva(
           'bg-transparent text-[var(--color-primary)] underline-offset-4 hover:underline p-0 h-auto',
       },
       size: {
-        sm: 'h-9 px-4 text-sm rounded-full',
-        md: 'h-12 px-6 text-base rounded-full',
-        lg: 'h-14 px-8 text-lg rounded-full',
-        icon: 'h-10 w-10 rounded-full',
+        // base (< 375px) -> xs (375px) -> sm (640px) -> lg (1024px)
+        sm: 'h-7 px-2.5 text-[10px] xs:h-8 xs:px-3 xs:text-xs sm:h-9 sm:px-4 sm:text-sm rounded-full',
+        md: 'h-9 px-3 text-xs xs:h-10 xs:px-4 xs:text-sm sm:h-11 sm:px-5 sm:text-base lg:h-12 lg:px-6 rounded-full',
+        lg: 'h-10 px-4 text-sm xs:h-12 xs:px-6 xs:text-base sm:h-13 sm:px-7 lg:h-14 lg:px-8 lg:text-lg rounded-full',
+        icon: 'h-8 w-8 xs:h-9 xs:w-9 sm:h-10 sm:w-10 rounded-full',
       },
       fullWidth: {
         true: 'w-full',

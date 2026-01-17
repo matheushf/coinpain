@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { Button, Stepper } from "@/components/ui";
+import { Button, Stepper, Text } from "@/components/ui";
 import {
   HandshakeShield,
   HandshakeClipboard,
@@ -77,16 +77,16 @@ export function OnboardingPage() {
   const Illustration = currentStepData.illustration;
 
   return (
-    <div className="page-container">
+    <div className="flex flex-col flex-1">
       {/* Main Content - Flex column with justify-between */}
-      <div className="flex-1 flex flex-col items-center justify-around px-6 py-8">
+      <div className="flex-1 flex flex-col items-center justify-around px-3 py-4 xs:px-4 xs:py-6 sm:px-6 sm:py-8">
         {/* Spacer to push icon to middle */}
         <div />
 
         {/* Icon - Middle */}
         <div
           className={cn(
-            "w-full transition-all duration-300 flex items-center justify-center",
+            "w-full max-w-[160px] xs:max-w-[200px] sm:max-w-[260px] lg:max-w-[320px] transition-all duration-300 flex items-center justify-center",
             isAnimating &&
               slideDirection === "right" &&
               "opacity-0 translate-x-8",
@@ -96,28 +96,29 @@ export function OnboardingPage() {
             !isAnimating && "opacity-100 translate-x-0"
           )}
         >
-          <Illustration className="w-full" />
+          <Illustration className="w-full h-auto" />
         </div>
 
         {/* Bottom Section */}
-        <div className="flex flex-col items-center gap-4 w-full">
+        <div className="flex flex-col items-center gap-2 xs:gap-3 sm:gap-4 w-full">
           {/* Dots + Title */}
-          <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-col items-center gap-2 xs:gap-3 sm:gap-4">
             <Stepper
               totalSteps={onboardingSteps.length}
               currentStep={currentStep}
               onStepClick={handleStepClick}
             />
-            <h1
+            <Text
+              variant="title"
+              align="center"
               className={cn(
-                "text-[28px] text-center font-serif leading-tight transition-all duration-300",
+                "transition-all duration-300 px-2",
                 isAnimating && "opacity-0",
                 !isAnimating && "opacity-100"
               )}
-              style={{ color: "var(--color-text-primary)" }}
             >
               {currentStepData.title}
-            </h1>
+            </Text>
           </div>
         </div>
 
@@ -127,7 +128,7 @@ export function OnboardingPage() {
             fullWidth
             size="lg"
             onClick={handleNext}
-            className="text-base font-semibold lg:max-w-[200px]"
+            className="font-semibold lg:max-w-[200px]"
           >
             Next
           </Button>

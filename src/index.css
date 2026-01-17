@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* ===== Custom Breakpoints ===== */
+@theme {
+  --breakpoint-xs: 376px;
+}
+
 /* ===== CSS Variables for Theming ===== */
 :root {
   /* Primary Colors */
@@ -112,15 +117,6 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   line-height: 1.2;
   color: var(--color-text-primary);
-}
-
-/* ===== Page Container ===== */
-.page-container {
-  width: 100%;
-  min-height: 100vh;
-  background-color: var(--color-background);
-  display: flex;
-  flex-direction: column;
 }
 
 /* ===== Responsive Layout ===== */
