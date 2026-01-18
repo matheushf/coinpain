@@ -1,2 +1,2 @@
-export { OnboardingPage } from './Onboarding'
-export { SignUpPage } from './SignUp'
+export { OnboardingPage } from "./Onboarding";
+export { SignUpPage } from "./SignUp";
